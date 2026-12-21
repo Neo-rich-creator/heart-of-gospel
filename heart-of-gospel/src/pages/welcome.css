@@ -1,0 +1,173 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.welcome-page {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      rgba(8, 20, 40, 0.82),
+      rgba(8, 20, 40, 0.88)
+    ),
+    url('/images/worship.jpg');
+
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.welcome-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle,
+    transparent 10%,
+    rgba(5, 15, 30, 0.35) 100%
+  );
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  animation: appear 1.2s ease;
+}
+
+.welcome-logo {
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+  margin-bottom: 25px;
+}
+
+.welcome-subtitle {
+  color: #dfb75e;
+  letter-spacing: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.welcome-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.2;
+  letter-spacing: 2px;
+}
+
+.welcome-content h1 span {
+  color: #dfb75e;
+}
+
+.gold-line {
+  width: 90px;
+  height: 3px;
+  background: #dfb75e;
+  margin: 25px auto;
+}
+
+.welcome-message {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 17px;
+  line-height: 1.9;
+  color: #e2e6ed;
+  max-width: 600px;
+  margin: auto;
+}
+
+.bible-verse {
+  margin-top: 30px;
+  color: #e2e6ed;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.bible-verse strong {
+  color: #dfb75e;
+  font-style: normal;
+}
+
+.welcome-button {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 17px 38px;
+  background: #d1a64e;
+  color: #10203a;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  border-radius: 4px;
+  transition: 0.3s ease;
+}
+
+.welcome-button:hover {
+  background: white;
+  transform: translateY(-4px);
+}
+
+.welcome-button span {
+  margin-left: 10px;
+}
+
+.welcome-footer {
+  position: absolute;
+  bottom: 25px;
+  left: 10px;
+  right: 10px;
+  z-index: 2;
+  color: #c4cbd6;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  .welcome-logo {
+    width: 100px;
+    height: 100px;
+  }
+
+  .welcome-subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+  }
+
+  .welcome-message {
+    font-size: 15px;
+  }
+
+  .welcome-footer {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}

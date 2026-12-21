@@ -1,0 +1,282 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600;700&display=swap");
+
+.registration-form {
+  --night: #0c1633;
+  --indigo: #1b2b66;
+  --dawn: #f4b942;
+  --ember: #e9803c;
+  --sky: #eef2fa;
+  --line: #d8dff0;
+  --ink: #16203f;
+  --muted: #5d6a8c;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  margin: 2.5rem auto;
+  padding: clamp(1.75rem, 5vw, 3rem);
+  display: grid;
+  gap: 1.75rem;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: #fff;
+  border-radius: 24px;
+  box-shadow:
+    0 2px 6px rgba(12, 22, 51, 0.06),
+    0 30px 60px -20px rgba(12, 22, 51, 0.35);
+  overflow: hidden;
+}
+
+.registration-form *,
+.registration-form *::before,
+.registration-form *::after {
+  box-sizing: border-box;
+}
+
+/* Dawn-coloured band across the top of the card */
+.registration-form::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--indigo), var(--dawn) 55%, var(--ember));
+}
+
+/* ---------------------------------------------------------- */
+/* GROUPS, LABELS AND LEGENDS                                  */
+/* ---------------------------------------------------------- */
+
+.form-group {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-group > label,
+.form-group > legend {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: var(--night);
+}
+
+.form-group > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 0.6rem;
+}
+
+.form-group > legend + * {
+  clear: both;
+}
+
+.helper-text {
+  margin: -0.25rem 0 0.25rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------- */
+/* TEXT INPUTS AND SELECT                                      */
+/* ---------------------------------------------------------- */
+
+.registration-form input[type="text"],
+.registration-form input[type="email"],
+.registration-form input[type="tel"],
+.registration-form select {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--sky);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  transition: border-color 0.18s ease, background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.registration-form input::placeholder {
+  color: #8b97b6;
+}
+
+.registration-form input[type="text"]:hover,
+.registration-form input[type="email"]:hover,
+.registration-form input[type="tel"]:hover,
+.registration-form select:hover {
+  border-color: #b9c4e2;
+}
+
+.registration-form input[type="text"]:focus,
+.registration-form input[type="email"]:focus,
+.registration-form input[type="tel"]:focus,
+.registration-form select:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--dawn);
+  box-shadow: 0 0 0 4px rgba(244, 185, 66, 0.28);
+}
+
+/* Select with a custom chevron */
+.registration-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.8rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none'%3E%3Cpath d='M1 1.5l6 6 6-6' stroke='%231b2b66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.1rem center;
+}
+
+/* Only mark a field as wrong after the person has typed in it */
+.registration-form input:user-invalid,
+.registration-form select:user-invalid {
+  border-color: #d64545;
+  box-shadow: 0 0 0 4px rgba(214, 69, 69, 0.14);
+}
+
+/* ---------------------------------------------------------- */
+/* RADIO AND CHECKBOX OPTIONS (tappable chips)                 */
+/* ---------------------------------------------------------- */
+
+.radio-group,
+.checkbox-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.7rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--sky);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.option:hover {
+  border-color: #b9c4e2;
+  background: #e6ebf7;
+}
+
+.option input[type="radio"],
+.option input[type="checkbox"] {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--ember);
+  cursor: pointer;
+}
+
+/* Selected chip lights up in gold */
+.option:has(input:checked) {
+  background: #fff7e3;
+  border-color: var(--dawn);
+  box-shadow: 0 0 0 3px rgba(244, 185, 66, 0.25);
+  font-weight: 600;
+}
+
+.option:has(input:focus-visible) {
+  outline: 3px solid var(--indigo);
+  outline-offset: 2px;
+}
+
+.other-input {
+  margin-top: 0.9rem;
+}
+
+/* ---------------------------------------------------------- */
+/* SUBMIT                                                      */
+/* ---------------------------------------------------------- */
+
+.submit-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 1.05rem 1.5rem;
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--night);
+  background: linear-gradient(135deg, #ffd36e 0%, var(--dawn) 45%, var(--ember) 100%);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow:
+    0 10px 28px rgba(233, 128, 60, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 16px 36px rgba(233, 128, 60, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.submit-btn:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 4px;
+}
+
+/* ---------------------------------------------------------- */
+/* ACCESSIBILITY AND SMALL SCREENS                             */
+/* ---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .registration-form input,
+  .registration-form select,
+  .option,
+  .submit-btn {
+    transition: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .registration-form {
+    margin: 1rem auto;
+    border-radius: 18px;
+  }
+
+  .radio-group,
+  .checkbox-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+.error-message {
+  color: #c62828;
+  background: #ffebee;
+  padding: 12px;
+  border-radius: 5px;
+  margin: 15px 0;
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

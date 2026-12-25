@@ -1,8 +1,7 @@
-
 package tz.co.heartofgospel.entity;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 @Entity
 @Table(name = "members")
@@ -12,33 +11,41 @@ public class Member {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "full_name", nullable = false)
     private String fullName;
 
+    @Column(name = "gender")
     private String gender;
 
+    @Column(name = "saved")
     private String saved;
 
+    @Column(name = "age")
     private String age;
 
-    @Column(columnDefinition = "nvarchar(max)")
+    @Column(name = "ministries", columnDefinition = "text")
     private String ministries;
 
+    @Column(name = "region")
     private String region;
 
+    @Column(name = "email")
     private String email;
 
-    @Column(nullable = false)
+    @Column(name = "phone", nullable = false)
     private String phone;
 
-    private LocalDateTime registrationDate;
+    @Column(name = "registration_date")
+    private OffsetDateTime registrationDate;
 
     public Member() {
     }
 
     @PrePersist
     public void onCreate() {
-        registrationDate = LocalDateTime.now();
+        if (registrationDate == null) {
+            registrationDate = OffsetDateTime.now();
+        }
     }
 
     // Getters and Setters
@@ -111,7 +118,11 @@ public class Member {
         this.phone = phone;
     }
 
-    public LocalDateTime getRegistrationDate() {
+    public OffsetDateTime getRegistrationDate() {
         return registrationDate;
+    }
+
+    public void setRegistrationDate(OffsetDateTime registrationDate) {
+        this.registrationDate = registrationDate;
     }
 }

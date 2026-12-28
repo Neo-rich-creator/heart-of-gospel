@@ -19,8 +19,7 @@
     linear-gradient(
       rgba(8, 20, 40, 0.82),
       rgba(8, 20, 40, 0.88)
-    ),
-    url('/images/worship.jpg');
+    );
 
   background-size: cover;
   background-position: center;
